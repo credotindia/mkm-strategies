@@ -6,7 +6,7 @@ export function WhoWeAre() {
   return (
     <section aria-labelledby="who-we-are-title" className="bg-navy text-white">
       <div className="page-x">
-        <div className="py-20 md:py-25 lg:grid lg:grid-cols-[5fr_1fr_4fr] lg:py-30">
+        <div className="py-15 md:py-20 lg:grid lg:grid-cols-[5fr_100px_4fr] lg:py-25">
           <SectionHeading id="who-we-are-title" eyebrow="Who We Are" title={positioning.heading} />
           <div className="mt-3.25 md:mt-4.25 lg:col-start-3 lg:mt-0">
             <div className="max-w-xl space-y-[1em] text-base text-white/75 md:text-lg">

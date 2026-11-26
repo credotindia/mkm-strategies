@@ -14,10 +14,15 @@ npm run dev        # http://localhost:3000
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Dev server |
+| `npm run preview:mobile` | Cloudflare tunnel to the dev server for mobile testing |
 | `npm run build` | Production build (prints which routes are static) |
 | `npm start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript, no emit |
+
+### Mobile preview
+
+With `cloudflared` installed (`brew install cloudflared`), keep `npm run dev` running on port 3000 and run `npm run preview:mobile` in another terminal. Open the printed `https://….trycloudflare.com` URL on your phone; it works over Wi-Fi or mobile data. Keep the computer awake and both processes running. Each new tunnel gets a temporary public URL; stop it with Ctrl+C.
 
 ## Architecture
 
@@ -43,7 +48,7 @@ npm run dev        # http://localhost:3000
 | `src/components/who-we-are.tsx`, `src/components/why-mkm.*` | Home sections: Who We Are (navy, title left / text right), From Advice to Execution (4×2 ruled grid around the UAE-map video) |
 | `src/components/section-heading.*` | Shared section title: eyebrow + h2 + optional intro (`center` option). Colours follow the section's text colour; title sizes live in `globals.css` (`h2`) |
 | `src/components/faq.*`, `src/content/faq.ts` | Home FAQ: two columns of `<details name="faq">` (one open at a time), square chevron toggles |
-| `src/components/global-reach.*` | Home "Global Partnerships" section (flyward-style): pinned photo, scrolling content, pinned cut-out of hill/fort/flag in front (`public/images/global-reach-bg.webp` / `-fg.webp`), demo partner logos in `public/logos/demo/` |
+| `src/components/global-reach.*`, `src/assets/global-reach.*` | Home "Global Partnerships" section (flyward-style): pinned fort photo, content scrolling over it, and the same photo pinned again in front, masked to the hill/fort/flag silhouette so content passes behind it. One statically imported photo serves both layers. Layout is anchored to the photo (see "Fort photo" below). Demo partner logos in `public/logos/demo/` |
 | `src/components/arrow-link.*` | CTA button (archidomo-style inset arrow square): `outline`, `solid`, and `light` for dark backgrounds |
 | `src/components/loop-video.tsx` | Muted looping video: loads and plays only near the viewport, pauses off-screen, stays on the poster for reduced motion |
 | `src/components/hero-map-overlay.*` | Parked hero overlay (office callouts, emirate borders, drafting grid). Not rendered; to restore, render `<HeroMapOverlay />` right after the media in `home-hero.tsx` |
@@ -75,6 +80,13 @@ curl -X POST http://localhost:3000/api/contact -H 'Content-Type: application/jso
 - **Favicon / app icons / OG image:** taken from the current mkmstrategies.ae site.
 - **Hero photo:** DIFC Gate image from the company profile (page 2), navy duotone baked into `public/images/hero-difc.webp`. Confirm the stock licence covers web use.
 - **UAE-map video:** `public/videos/mkm-uae-flag.webm` (client-supplied, VP9 1920×1080, 15s, 5.5 MB) with its first frame as `public/images/mkm-uae-flag-poster.webp`. WebM only for now; add an MP4 `<source>` if iPhones need it.
+- **Fort photo (Global Partnerships):**
+  - Source: the client's 16K file `mkm-uae-fort-refined-16k.jpg` (16384×11712, 20 MB; kept outside the repo).
+  - `src/assets/global-reach.jpg` is its 3840×2745 web master (JPEG q94). Next serves it as AVIF/WebP at the width each screen needs (`sizes` in `global-reach.tsx`, `images` in `next.config.ts`), with a blur placeholder and immutable caching.
+  - `src/assets/global-reach-mask.svg` is the sky/ground silhouette traced at 8192px wide (hill, walls, tower, pole, flag). Its viewBox has the photo's aspect ratio, so it stretches 1:1 over the photo.
+  - `global-reach.css` positions everything in photo fractions (`--gr-*`): fort axis 0.524, text zones end/start at 0.468 / 0.58, lead sits above 0.355 (flag top), row two above 0.52 (terrace), logos start hidden at 0.72 (0.64 on portrait). A different photo needs a new mask and new fractions.
+  - Top edge: the hero outro's navy gradient, mirrored (`.global-reach::after`). It scrolls with the section and fades out at 0.33, above the flagpole.
+  - Copy budget: the paragraph is sized for about 200 characters. Longer text still clears the fort, but pushes the title up.
 - **UAE map:** Natural Earth 1:10m admin-1 (public domain), simplified. Small islands dropped; Abu Musa and the Tunbs are not drawn.
 - **Colours:** sampled from the brochure — confirm with the designer.
 - **Fonts:** three, self-hosted via `next/font` (`src/app/fonts.ts`):

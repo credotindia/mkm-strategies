@@ -14,11 +14,11 @@
 
 .why-mkm-frame {
   container-type: inline-size;
-  padding-block: 5rem;
+  padding-block: 3.75rem;
 }
 
 .why-mkm-dark .why-mkm-frame {
-  border-block: 1px solid var(--why-line);
+  border-top: 1px solid var(--why-line);
 }
 
 .why-mkm-body {
@@ -110,7 +110,7 @@
 
 @media (min-width: 48rem) {
   .why-mkm-frame {
-    padding-block: 6.25rem;
+    padding-block: 5rem;
   }
 
   .why-mkm-body {
@@ -128,7 +128,7 @@
 
 @media (min-width: 64rem) {
   .why-mkm-frame {
-    padding-block: 7.5rem;
+    padding-block: 6.25rem;
   }
 
   .why-mkm-body {

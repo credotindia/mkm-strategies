@@ -1,30 +1,44 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import photo from "@/assets/global-reach.jpg";
 import { globalReach } from "@/content/company";
 import "./global-reach.css";
 
+const sizes = "(min-aspect-ratio: 1399/1000) 100vw, (min-resolution: 2.5dppx) 94vh, 140vh";
+
 const logos = [
-  [109, 18.2],
-  [158, 33],
-  [134.9, 31],
-  [183, 33],
-  [130, 43],
-  [117.5, 25],
-  [113, 29],
-  [125.8, 31.8],
-  [135.4, 17],
-  [109.4, 39.6],
-].map(([width, height], index) => ({
-  src: `/logos/demo/demo-${String(index + 1).padStart(2, "0")}.svg`,
+  [1, 109, 18.2],
+  [2, 158, 33],
+  [3, 134.9, 31],
+  [4, 183, 33],
+  [5, 130, 43],
+  [11, 189, 35],
+  [6, 117.5, 25],
+  [7, 113, 29],
+  [8, 125.8, 31.8],
+  [9, 135.4, 17],
+  [10, 109.4, 39.6],
+  [12, 163.4, 35.4],
+].map(([id, width, height]) => ({
+  src: `/logos/demo/demo-${String(id).padStart(2, "0")}.svg`,
   width,
   height,
 }));
 
+function Photo({ layer }: { layer: "bg" | "fg" }) {
+  return (
+    <div className={`global-reach-layer global-reach-${layer}`} aria-hidden="true">
+      <div className="global-reach-frame">
+        <Image src={photo} alt="" fill sizes={sizes} quality={85} placeholder="blur" />
+      </div>
+    </div>
+  );
+}
+
 function Lines({ lines }: { lines: readonly string[] }) {
-  return lines.map((line, index) => (
-    <span key={line}>
-      {index > 0 && <br />}
-      {line}
+  return lines.map((line) => (
+    <span key={line} className="global-reach-line">
+      {line}{" "}
     </span>
   ));
 }
@@ -32,18 +46,14 @@ function Lines({ lines }: { lines: readonly string[] }) {
 export function GlobalReach() {
   return (
     <section aria-labelledby="global-reach-title" className="global-reach">
-      <div className="global-reach-layer global-reach-bg" aria-hidden="true">
-        <Image src="/images/global-reach-bg.webp" alt="" width={4032} height={2884} sizes="100vw" quality={90} />
-      </div>
-      <div className="global-reach-layer global-reach-fg" aria-hidden="true">
-        <Image src="/images/global-reach-fg.webp" alt="" width={4032} height={2884} sizes="100vw" quality={90} />
-      </div>
-      <div className="global-reach-content page-x">
-        <div className="global-reach-grid">
+      <Photo layer="bg" />
+      <Photo layer="fg" />
+      <div className="global-reach-content">
+        <div className="global-reach-head">
           <h2 id="global-reach-title" className="global-reach-title">
             <span className="global-reach-lead">
               <Lines lines={globalReach.lead} />
-            </span>{" "}
+            </span>
             <span className="global-reach-follow">
               <Lines lines={globalReach.follow} />
             </span>
@@ -53,20 +63,20 @@ export function GlobalReach() {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <ul className="global-reach-logos" aria-hidden="true">
-            {logos.map((logo) => (
-              <li key={logo.src}>
-                <Image
-                  src={logo.src}
-                  alt=""
-                  width={logo.width}
-                  height={logo.height}
-                  style={{ "--ratio": logo.width / logo.height } as CSSProperties}
-                />
-              </li>
-            ))}
-          </ul>
         </div>
+        <ul className="global-reach-logos" aria-hidden="true">
+          {logos.map((logo) => (
+            <li key={logo.src}>
+              <Image
+                src={logo.src}
+                alt=""
+                width={logo.width}
+                height={logo.height}
+                style={{ "--ratio": logo.width / logo.height } as CSSProperties}
+              />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

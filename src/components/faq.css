@@ -1,6 +1,6 @@
 .faq {
   --faq-line: rgb(11 27 61 / 0.14);
-  padding-block: 5rem;
+  padding-block: 3.75rem;
   color: var(--color-navy);
 }
 
@@ -102,7 +102,7 @@
 
 @media (min-width: 48rem) {
   .faq {
-    padding-block: 6.25rem;
+    padding-block: 5rem;
   }
 
   .faq-grid {
@@ -117,7 +117,7 @@
 
 @media (min-width: 64rem) {
   .faq {
-    padding-block: 7.5rem;
+    padding-block: 6.25rem;
   }
 
   .faq-grid {
