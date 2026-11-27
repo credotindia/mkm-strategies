@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import photo from "@/assets/global-reach.jpg";
+import { PinRange } from "@/components/pin-range";
 import { globalReach } from "@/content/company";
 import "./global-reach.css";
 
@@ -46,6 +47,7 @@ function Lines({ lines }: { lines: readonly string[] }) {
 export function GlobalReach() {
   return (
     <section aria-labelledby="global-reach-title" className="global-reach">
+      <PinRange />
       <Photo layer="bg" />
       <Photo layer="fg" />
       <div className="global-reach-content">

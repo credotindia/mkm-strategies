@@ -33,6 +33,22 @@
 
   html {
     color-scheme: light;
+    background-color: var(--color-paper);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    body {
+      animation: page-end linear forwards;
+      animation-timeline: scroll(root);
+      animation-range: 50% 100%;
+    }
+  }
+
+  @keyframes page-end {
+    from,
+    to {
+      background-color: var(--color-navy);
+    }
   }
 
   html:has(#mobile-menu:popover-open) {
@@ -40,7 +56,7 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply font-sans text-ink antialiased;
   }
 
   h1,

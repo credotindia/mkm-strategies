@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PageLoader />
         <PageTransition>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 bg-paper">{children}</main>
           <SiteFooter />
         </PageTransition>
       </body>

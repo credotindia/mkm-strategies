@@ -1,8 +1,15 @@
 .global-reach {
-  --gr-w: max(100cqw, 100lvh * 1.39891);
+  --gr-bleed-top: 0px;
+  --gr-bleed-bottom: 0px;
+  --gr-vh: calc(100lvh + var(--gr-bleed-top) + var(--gr-bleed-bottom));
+  --gr-w: max(100cqw, var(--gr-vh) * 1.39891);
   --gr-h: calc(var(--gr-w) / 1.39891);
   --gr-x0: clamp(100cqw - var(--gr-w), 50cqw - 0.524 * var(--gr-w), 0px);
-  --gr-y0: clamp(100lvh - var(--gr-h), 70lvh - 0.56 * var(--gr-h), 0px);
+  --gr-y0: clamp(
+    100lvh + var(--gr-bleed-bottom) - var(--gr-h),
+    70lvh - 0.56 * var(--gr-h),
+    -1 * var(--gr-bleed-top)
+  );
   --gr-gutter: calc(var(--page-margin) + var(--page-padding));
   --gr-left: 0.478;
   --gr-right: 0.57;
@@ -32,6 +39,30 @@
   top: 0;
   z-index: 0;
   height: 0;
+}
+
+@media (pointer: coarse) {
+  .global-reach {
+    --gr-bleed-top: min(4rem, 9lvh);
+    --gr-bleed-bottom: min(5rem, 11lvh);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .global-reach[data-pin] .global-reach-layer {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    animation: global-reach-pin linear both;
+    animation-timeline: scroll(root);
+    animation-range: var(--pin-start) calc(var(--pin-start) + var(--pin-length) + var(--scroll-sync, 0px));
+  }
+}
+
+@keyframes global-reach-pin {
+  to {
+    translate: 0 100%;
+  }
 }
 
 .global-reach-frame {

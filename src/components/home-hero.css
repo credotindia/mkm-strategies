@@ -13,8 +13,18 @@
   --content-h: calc(
     var(--copy-top) + var(--copy-h, 28rem) + var(--map-gap) + 0.796 * var(--map-w) + var(--map-bottom)
   );
-  --stage-h: max(100svh, var(--content-h));
-  --pin: calc(5rem + 1px + var(--stage-h) - 100svh);
+  --stage-h: max(100lvh, var(--content-h));
+  --pin-at: calc(5rem + 1px + var(--stage-h) - 100lvh);
+  --pin: var(--pin-at);
+  --hero-bleed: 0px;
+  --hero-bleed-top: 0px;
+}
+
+@media (pointer: coarse) {
+  .home-hero {
+    --hero-bleed: 8rem;
+    --hero-bleed-top: min(4rem, 9lvh);
+  }
 }
 
 .home-hero-canvas {
@@ -38,14 +48,15 @@
 
 .home-hero-media {
   --hero-s: var(--map-w);
+  --media-top: 0px;
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--media-top)) 0 0;
   mask-image: url("/brand/uae-silhouette.svg");
   mask-repeat: no-repeat;
   mask-size: var(--hero-s) auto;
   mask-position:
     calc(var(--map-l) + var(--fx) * (var(--map-w) - var(--hero-s)))
-    calc(var(--map-t) + var(--fy) * 0.796 * (var(--map-w) - var(--hero-s)));
+    calc(var(--media-top) + var(--map-t) + var(--fy) * 0.796 * (var(--map-w) - var(--hero-s)));
 }
 
 .home-hero-copy {
@@ -116,7 +127,7 @@
 
 @media (min-width: 64rem) and (min-aspect-ratio: 11/10) {
   .home-hero {
-    --stage-h: 100svh;
+    --stage-h: 100lvh;
     --pin: 0px;
   }
 
@@ -139,51 +150,67 @@
   @media (prefers-reduced-motion: no-preference) {
     .home-hero {
       height: calc(var(--stage-h) + 150svh);
+      overflow: clip;
     }
 
     .home-hero-stage {
-      position: sticky;
-      top: calc(100svh - var(--stage-h));
+      position: relative;
       height: var(--stage-h);
-      overflow: hidden;
+      clip-path: inset(calc(-1 * var(--hero-bleed-top)) 0 calc(-1 * var(--hero-bleed)));
+      animation: home-hero-pin linear both;
+      animation-timeline: scroll(root);
+      animation-range: var(--pin-at) calc(var(--pin-at) + 150svh + var(--scroll-sync, 0px));
+    }
+
+    .home-hero-canvas {
+      overflow: visible;
+      clip-path: inset(calc(-1 * var(--hero-bleed-top)) 0 calc(-1 * var(--hero-bleed)));
     }
 
     .home-hero-media {
+      --media-top: var(--hero-bleed-top);
+      bottom: calc(-1 * var(--hero-bleed));
       animation: home-hero-zoom cubic-bezier(0.32, 0, 0.67, 0) both;
       animation-timeline: scroll(root);
-      animation-range: var(--pin) calc(var(--pin) + 110svh);
+      animation-range: var(--pin) calc(var(--pin) + 110svh + var(--scroll-sync, 0px));
     }
 
     .home-hero-media img {
       animation: home-hero-settle linear both;
       animation-timeline: scroll(root);
-      animation-range: var(--pin) calc(var(--pin) + 110svh);
+      animation-range: var(--pin) calc(var(--pin) + 110svh + var(--scroll-sync, 0px));
     }
 
     .home-hero-copy {
       animation: home-hero-out linear both;
       animation-timeline: scroll(root);
-      animation-range: var(--pin) calc(var(--pin) + 18svh);
+      animation-range: var(--pin) calc(var(--pin) + 18svh + var(--scroll-sync, 0px));
     }
 
     .home-hero-outro {
       position: absolute;
-      inset: 0;
+      inset: calc(-1 * var(--hero-bleed-top)) 0 calc(-1 * var(--hero-bleed));
       display: flex;
       align-items: flex-end;
-      padding-block: 0 var(--outro-pad);
+      padding-block: 0 calc(var(--outro-pad) + var(--hero-bleed) + 100lvh - 100svh);
       pointer-events: none;
       background: linear-gradient(to top, rgb(11 27 61 / 0.9), rgb(11 27 61 / 0.35) 55%, rgb(11 27 61 / 0.1));
       animation: home-hero-in linear both;
       animation-timeline: scroll(root);
-      animation-range: calc(var(--pin) + 80svh) calc(var(--pin) + 115svh);
+      animation-range: calc(var(--pin) + 80svh) calc(var(--pin) + 115svh + var(--scroll-sync, 0px));
     }
 
     .home-hero-outro > div {
       animation: home-hero-rise linear both;
       animation-timeline: scroll(root);
-      animation-range: calc(var(--pin) + 80svh) calc(var(--pin) + 115svh);
+      animation-range: calc(var(--pin) + 80svh) calc(var(--pin) + 115svh + var(--scroll-sync, 0px));
     }
+  }
+}
+
+@keyframes home-hero-pin {
+  to {
+    translate: 0 150svh;
   }
 }
 

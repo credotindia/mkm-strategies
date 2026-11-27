@@ -32,6 +32,31 @@ With `cloudflared` installed (`brew install cloudflared`), keep `npm run dev` ru
   - Spam protection: hidden honeypot field. Add rate limiting or Cloudflare Turnstile if spam appears.
 - **Cache Components** is enabled (Next 16 default). Keep pages free of `new Date()`, `Math.random()`, `cookies()`, `headers()` — or isolate them in a `"use cache"` function — so they stay static.
 
+### Pinned sections on iPhone
+
+The hero stage and the Global Partnerships photo stay pinned while the page scrolls. Three iPhone Safari (iOS 26+) quirks shape how:
+
+- **No `position: sticky` for the pins.** Safari doesn't paint sticky or fixed layers under the status bar or the floating toolbar, which left navy or white bands there. Both pins are normal-flow layers moved by a scroll-driven `translate` (`animation-timeline: scroll(root)`). Browsers without scroll timelines get sticky (Global Partnerships) or a static hero.
+- **Bleeds on touch screens** (`pointer: coarse`), so the photos reach under the bars:
+  - hero: `min(4rem, 9lvh)` above the stage and `8rem` below;
+  - Global Partnerships: `min(4rem, 9lvh)` above and `min(5rem, 11lvh)` below.
+  - The hero map mask is shifted down by the top bleed, so the UAE silhouette doesn't move.
+- **`ScrollSync`** (`scroll-sync.tsx`, on the home page) works around a Safari bug, which is the cause of the "shake":
+  - Safari 26.3+ runs scroll-driven animations off the main thread. When the page's scroll length changes, Safari updates the scroll range but keeps each animation's old timing, so pinned layers drift.
+  - The scroll length changes when the toolbar shrinks or grows, or when an FAQ answer opens. The drift was about 17 px at Global Partnerships on an iPhone.
+  - `ScrollSync` switches `--scroll-sync` on the root between `0px` and `0.1px` whenever `innerHeight` or the page height changes, then again 150 ms and 500 ms later.
+  - Every scroll-driven `animation-range` end adds `var(--scroll-sync, 0px)`, so the change makes Safari re-send fresh timing. **Add it to any new scroll-driven animation.**
+- **`PinRange`** (`pin-range.tsx`) sets `--pin-start` and `--pin-length` on Global Partnerships from the section's position on the page, because its start isn't known in CSS.
+
+### Colour beyond the page edges
+
+When the page bounces, or under Safari's toolbar at the very bottom, browsers show the page background. Safari paints `body`'s colour over `html`'s.
+
+- `html` is paper.
+- `body` is transparent, then turns navy once the page is scrolled past halfway (a scroll-driven animation in `globals.css`). So the area above the header stays paper and the area below the navy footer is navy.
+- `body`'s own colour never shows on the page: the header and `<main>` carry the paper background, and the footer is navy. Keep new page-level wrappers inside `<main>`, or give them a background.
+- The switch is on `body`, not `html`, because the page loader animates `html`.
+
 ### Where things live
 
 | Path | Contents |
@@ -44,7 +69,8 @@ With `cloudflared` installed (`brew install cloudflared`), keep `npm run dev` ru
 | `src/components/brand/` | `<Logo />` (vector, inherits `currentColor`) |
 | `src/components/page-loader.*` | First-load intro (CSS only) |
 | `src/components/page-transition.tsx` | Menu-click curtain transition. Use `TransitionLink` for internal links |
-| `src/components/home-hero.*` | Home hero: UAE-map mask over the DIFC photo, scroll-driven zoom (CSS only, static fallback) |
+| `src/components/home-hero.*` | Home hero: UAE-map mask over the DIFC photo, pinned scroll-driven zoom (CSS only, static fallback; see "Pinned sections on iPhone") |
+| `src/components/scroll-sync.tsx`, `src/components/pin-range.tsx` | Keep the scroll-driven pins correct in Safari (see "Pinned sections on iPhone") |
 | `src/components/who-we-are.tsx`, `src/components/why-mkm.*` | Home sections: Who We Are (navy, title left / text right), From Advice to Execution (4×2 ruled grid around the UAE-map video) |
 | `src/components/page-banner.*`, `src/components/section-intro.tsx` | Inner-page banner in the style of ario.law's Press Center, in light colours: page-white block with a giant centred navy Butler title (bold, −0.05em, line-height 1). Used by every inner page (via `SectionIntro`, which adds the nav intro line below) and by Contact. Sizes copied from ario: from 1101px everything scales with the viewport (title 16.67vw, 11.94vw above, 5.56vw below, 1.39vw sides); 741–1100px a 120px title with 172px above and 80px below; below 741px a 54px title (shrinks under 390px so "Opportunities" fits) with 40px below. Phones get 116px above instead of ario's 88px, because our header is 80px tall, not 52px. The banner slides under the header (`-5rem`), so its boxes match ario's from the top of the page; `site-header.css` drops the header's bottom border and keeps it above the banner whenever a `.page-banner` is on the page. The letters are nudged down 0.1em inside the title box so Butler sits where ario's font does |
 | `src/components/site-header.*`, `src/components/site-footer.*` | Header and footer. Menu effects copied from aachen.qodeinteractive.com (desktop): header items get a 1×15px vertical line 10px left of the text, drawn downward on hover (0.32s, `cubic-bezier(.31,.29,.05,.96)`) and wiped away downward; it stays on for the current section. Footer links get a 1px underline drawn left to right on hover (0.5s, same curve) and retracted to the right; it stays on for the current page (the reference footer has no current state, so this mirrors the header). No colour change on hover, as in the reference. Keyboard focus shows the same line. The current state comes from `aria-current`, which `TransitionLink` sets: `page` on the page itself, `true` anywhere inside its section |
