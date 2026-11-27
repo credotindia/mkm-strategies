@@ -1,0 +1,207 @@
+.home-sectors {
+  --home-sectors-rule: var(--color-navy);
+  --home-sectors-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  padding-top: 3.75rem;
+  color: var(--color-navy);
+}
+
+.home-sectors-statement {
+  max-width: 90%;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.home-sectors-word {
+  display: inline-block;
+}
+
+.home-sectors-row {
+  display: grid;
+  margin-top: 1.6875rem;
+  border-block: 1px solid var(--home-sectors-rule);
+}
+
+.home-sectors-item {
+  display: grid;
+}
+
+.home-sectors-item + .home-sectors-item {
+  border-top: 1px solid var(--home-sectors-rule);
+}
+
+.home-sectors-link {
+  display: block;
+  padding: 1.3125rem;
+}
+
+.home-sectors-link:focus-visible {
+  outline: 2px solid var(--color-azure);
+  outline-offset: -2px;
+}
+
+.home-sectors-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgb(11 27 61 / 0.5);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--color-navy);
+}
+
+.home-sectors-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-navy);
+  translate: 0 101%;
+}
+
+.home-sectors-mark span {
+  position: relative;
+}
+
+.home-sectors-link:focus-visible .home-sectors-mark {
+  border-color: var(--color-navy);
+  color: #fff;
+}
+
+.home-sectors-link:focus-visible .home-sectors-mark::before {
+  translate: 0 0;
+}
+
+@media (hover: hover) {
+  .home-sectors-link:hover .home-sectors-mark {
+    border-color: var(--color-navy);
+    color: #fff;
+  }
+
+  .home-sectors-link:hover .home-sectors-mark::before {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-sectors-mark {
+    transition:
+      color 0.4s var(--home-sectors-out),
+      border-color 0.4s var(--home-sectors-out);
+  }
+
+  .home-sectors-mark::before {
+    transition: translate 0.4s var(--home-sectors-out);
+  }
+}
+
+.home-sectors-item h3 {
+  margin-top: 1.3125rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.home-sectors-item p {
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  color: rgb(11 27 61 / 0.85);
+}
+
+.home-sectors-inner.is-armed .home-sectors-word {
+  opacity: 0;
+  translate: 0 10px;
+}
+
+.home-sectors-inner.is-armed .home-sectors-statement.is-in .home-sectors-word {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.4s cubic-bezier(0.44, 0, 0.14, 0.95),
+    translate 0.4s cubic-bezier(0.44, 0, 0.14, 0.95);
+  transition-delay: calc(100ms + var(--line, 0) * 75ms);
+}
+
+.home-sectors-inner.is-armed .home-sectors-row {
+  opacity: 0;
+  translate: 0 20px;
+}
+
+.home-sectors-inner.is-armed .home-sectors-row.is-in {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.4s cubic-bezier(0.44, 0, 0.25, 0.97) 0.1s,
+    translate 0.4s cubic-bezier(0.44, 0, 0.25, 0.97) 0.1s;
+}
+
+@media (min-width: 48rem) {
+  .home-sectors {
+    padding-top: 5rem;
+  }
+
+  .home-sectors-statement {
+    max-width: 80%;
+    font-size: 2.1875rem;
+  }
+
+  .home-sectors-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2.0625rem;
+  }
+
+  .home-sectors-link {
+    padding: 1.6875rem;
+  }
+
+  .home-sectors-item:nth-child(2) {
+    border-top: 0;
+  }
+
+  .home-sectors-item:nth-child(even) {
+    border-left: 1px solid var(--home-sectors-rule);
+  }
+
+  .home-sectors-item h3 {
+    margin-top: 1.6875rem;
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-sectors {
+    padding-top: 6.25rem;
+  }
+
+  .home-sectors-statement {
+    font-size: 2.625rem;
+  }
+
+  .home-sectors-row {
+    margin-top: 2.5rem;
+  }
+
+  .home-sectors-link {
+    padding: 2rem;
+  }
+
+  .home-sectors-item h3 {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .home-sectors-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .home-sectors-item + .home-sectors-item {
+    border-top: 0;
+    border-left: 1px solid var(--home-sectors-rule);
+  }
+}

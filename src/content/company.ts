@@ -112,14 +112,35 @@ export const trackRecord = [
 ] as const;
 
 export const methodology = {
+  eyebrow: "Our Approach",
   heading: "The 5-Stage Orchestration Model.",
   intro: "Eliminating risk, aligning stakeholders, and accelerating market entry through structured governance.",
   stages: [
-    { title: "Opportunity Validation", points: ["Strategic fit audit", "Mandate integrity", "Regulatory scan"] },
-    { title: "Deep Dive Discovery", points: ["Stakeholder alignment", "Feasibility & risk", "Asset due diligence"] },
-    { title: "Structural & Financial Design", points: ["Financial modeling", "Governance architecture", "Valuation frameworks"] },
-    { title: "Engagement & Partner Alignment", points: ["Definitive agreements", "Dispute insulation", "Closing execution"] },
-    { title: "Lifecycle Execution & Value Creation", points: ["Governance oversight", "Operational launch", "Yield optimization"] },
+    {
+      title: "Opportunity Validation",
+      points: ["Strategic fit audit", "Mandate integrity", "Regulatory scan"],
+      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam.",
+    },
+    {
+      title: "Deep Dive Discovery",
+      points: ["Stakeholder alignment", "Feasibility & risk", "Asset due diligence"],
+      body: "Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.",
+    },
+    {
+      title: "Structural & Financial Design",
+      points: ["Financial modeling", "Governance architecture", "Valuation frameworks"],
+      body: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum, sed ut perspiciatis unde omnis.",
+    },
+    {
+      title: "Engagement & Partner Alignment",
+      points: ["Definitive agreements", "Dispute insulation", "Closing execution"],
+      body: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi.",
+    },
+    {
+      title: "Lifecycle Execution & Value Creation",
+      points: ["Governance oversight", "Operational launch", "Yield optimization"],
+      body: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt.",
+    },
   ],
 } as const;
 

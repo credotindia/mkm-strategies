@@ -8,7 +8,7 @@ export type NavItem = {
   footerLink: NavLink;
 };
 
-export const primaryCta: NavLink = { label: "Get In Touch", href: "/contact" };
+export const primaryCta: NavLink = { label: "Discuss Your Opportunity", href: "/contact" };
 
 export const mainNav: NavItem[] = [
   {
@@ -26,7 +26,7 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
-    footerLink: { label: "View all Who We Help", href: "/who-we-help" },
+    footerLink: { label: "Who We Help", href: "/who-we-help" },
   },
   {
     label: "What We Do",
@@ -51,7 +51,7 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
-    footerLink: { label: "Explore all capabilities", href: "/what-we-do" },
+    footerLink: { label: "What We Do", href: "/what-we-do" },
   },
   {
     label: "Sectors",
@@ -68,53 +68,31 @@ export const mainNav: NavItem[] = [
         ],
       },
     ],
-    footerLink: { label: "Explore all sectors", href: "/sectors" },
+    footerLink: { label: "Sectors", href: "/sectors" },
   },
   {
     label: "Opportunities",
     href: "/opportunities",
     intro: "Access the right opportunities.",
-    groups: [
-      {
-        heading: "Opportunities",
-        links: [
-          { label: "Explore Opportunities", href: "/opportunities" },
-          { label: "Businesses for Sale", href: "/opportunities#businesses-for-sale" },
-          { label: "Investment Opportunities", href: "/opportunities#investment" },
-          { label: "Strategic / Project Opportunities", href: "/opportunities#projects" },
-        ],
-      },
-    ],
-    footerLink: { label: "Discuss an Opportunity", href: "/contact" },
+    groups: [],
+    footerLink: { label: "Opportunities", href: "/opportunities" },
   },
   {
     label: "Insights",
     href: "/insights",
     intro: "Ideas, analysis and perspectives.",
-    groups: [
-      {
-        heading: "Insights",
-        links: [
-          { label: "Market Insights", href: "/insights#market-insights" },
-          { label: "Guides & Reports", href: "/insights#guides-reports" },
-          { label: "Articles & Perspectives", href: "/insights#articles" },
-        ],
-      },
-    ],
-    footerLink: { label: "View all insights", href: "/insights" },
+    groups: [],
+    footerLink: { label: "Insights", href: "/insights" },
   },
   {
-    label: "About",
+    label: "About MKM",
     href: "/about",
     intro: "People. Network. Impact.",
     groups: [
       {
         heading: "About MKM",
         links: [
-          { label: "Who We Are", href: "/about" },
-          { label: "Leadership", href: "/about#leadership" },
-          { label: "Our Network", href: "/about#network" },
-          { label: "Track Record / Success Stories", href: "/success-stories" },
+          { label: "Success Stories", href: "/success-stories" },
         ],
       },
     ],
@@ -125,12 +103,12 @@ export const mainNav: NavItem[] = [
 export const exploreLinks: NavLink[] = [
   { label: "Sectors", href: "/sectors" },
   { label: "Opportunities", href: "/opportunities" },
-  { label: "Success Stories", href: "/success-stories" },
   { label: "Insights", href: "/insights" },
-  { label: "About", href: "/about" },
+  { label: "About MKM", href: "/about" },
+  { label: "Success Stories", href: "/success-stories" },
 ];
 
 export const legalLinks: NavLink[] = [
-  { label: "Privacy", href: "/privacy" },
+  { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
 ];

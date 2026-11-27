@@ -1,6 +1,8 @@
+import { Approach } from "@/components/approach";
 import { Faq } from "@/components/faq";
 import { GlobalReach } from "@/components/global-reach";
 import { HomeHero } from "@/components/home-hero";
+import { HomeSectors } from "@/components/home-sectors";
 import { WhoWeAre } from "@/components/who-we-are";
 import { WhyMkm } from "@/components/why-mkm";
 
@@ -11,6 +13,8 @@ export default function HomePage() {
       <WhoWeAre />
       <WhyMkm />
       <GlobalReach />
+      <HomeSectors />
+      <Approach />
       <Faq />
     </>
   );

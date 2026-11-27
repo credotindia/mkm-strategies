@@ -4,7 +4,7 @@ import { PageBanner } from "@/components/page-banner";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Get In Touch",
+  title: "Discuss Your Opportunity",
   description:
     "Tell MKM Strategies what you're trying to move forward. We review every enquiry and determine the appropriate next step.",
 };
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageBanner title="Get In Touch" />
+      <PageBanner title="Discuss Your Opportunity" />
       <section className="page-x grid gap-12 py-20 lg:grid-cols-2">
         <div>
           <h2 className="text-navy">Tell us what you&apos;re trying to move forward.</h2>

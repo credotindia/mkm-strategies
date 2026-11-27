@@ -51,7 +51,7 @@ export function MobileMenu() {
         </div>
 
         <nav aria-label="Mobile" className="page-x flex-1 overflow-y-auto overscroll-contain">
-          {mainNav.map((item) => (
+          {mainNav.map((item) => item.groups.length ? (
             <details key={item.href} name="mobile-nav" className="group border-b border-mist">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-ui font-medium text-navy [&::-webkit-details-marker]:hidden">
                 {item.label}
@@ -79,6 +79,15 @@ export function MobileMenu() {
                 </li>
               </ul>
             </details>
+          ) : (
+            <TransitionLink
+              key={item.href}
+              href={item.href}
+              className="flex min-h-14 items-center justify-between border-b border-mist font-ui font-medium text-navy"
+            >
+              {item.label}
+              <Chevron />
+            </TransitionLink>
           ))}
         </nav>
 
