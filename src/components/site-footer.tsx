@@ -3,6 +3,7 @@ import { Logo } from "@/components/brand/logo";
 import { TransitionLink } from "@/components/page-transition";
 import { exploreLinks, legalLinks, mainNav, type NavLink } from "@/config/navigation";
 import { site } from "@/config/site";
+import "./site-footer.css";
 
 async function copyrightYear() {
   "use cache";
@@ -36,7 +37,7 @@ export async function SiteFooter() {
             <ul className="mt-4 space-y-2 text-sm">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <TransitionLink href={link.href} className="text-white/85 hover:text-white">
+                  <TransitionLink href={link.href} className="site-footer-link text-white/85">
                     {link.label}
                   </TransitionLink>
                 </li>
@@ -55,11 +56,11 @@ export async function SiteFooter() {
               </p>
             ))}
             <p>
-              <a href={site.contact.phone.href} className="hover:text-white">
+              <a href={site.contact.phone.href} className="site-footer-link">
                 {site.contact.phone.display}
               </a>
               <br />
-              <a href={`mailto:${site.contact.email}`} className="hover:text-white">
+              <a href={`mailto:${site.contact.email}`} className="site-footer-link">
                 {site.contact.email}
               </a>
             </p>
@@ -75,7 +76,7 @@ export async function SiteFooter() {
           <ul className="flex gap-6">
             {legalLinks.map((link) => (
               <li key={link.href}>
-                <TransitionLink href={link.href} className="hover:text-white">
+                <TransitionLink href={link.href} className="site-footer-link">
                   {link.label}
                 </TransitionLink>
               </li>

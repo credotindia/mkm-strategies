@@ -2,9 +2,13 @@
 
 import { useEffect, useRef } from "react";
 
-type LoopVideoProps = { src: string; poster: string; className?: string };
+type LoopVideoProps = {
+  sources: readonly { src: string; type: string }[];
+  poster: string;
+  className?: string;
+};
 
-export function LoopVideo({ src, poster, className }: LoopVideoProps) {
+export function LoopVideo({ sources, poster, className }: LoopVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -23,5 +27,11 @@ export function LoopVideo({ src, poster, className }: LoopVideoProps) {
     return () => observer.disconnect();
   }, []);
 
-  return <video ref={ref} src={src} poster={poster} className={className} muted loop playsInline preload="none" />;
+  return (
+    <video ref={ref} poster={poster} className={className} muted loop playsInline preload="none">
+      {sources.map((source) => (
+        <source key={source.src} src={source.src} type={source.type} />
+      ))}
+    </video>
+  );
 }

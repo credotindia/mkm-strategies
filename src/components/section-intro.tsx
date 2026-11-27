@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { PageBanner } from "@/components/page-banner";
 import { mainNav } from "@/config/navigation";
 
 export function SectionIntro({ href }: { href: string }) {
@@ -6,9 +7,9 @@ export function SectionIntro({ href }: { href: string }) {
   if (!item) notFound();
 
   return (
-    <section className="page-x py-28">
-      <h1 className="text-navy">{item.label}</h1>
-      <p className="max-w-xl text-lg">{item.intro}</p>
-    </section>
+    <>
+      <PageBanner title={item.label} />
+      <p className="page-x mt-10 pb-15 text-center text-lg md:pb-20 lg:pb-25">{item.intro}</p>
+    </>
   );
 }

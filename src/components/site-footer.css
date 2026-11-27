@@ -1,0 +1,22 @@
+.site-footer-link {
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+}
+
+.site-footer-link[aria-current="page"],
+.site-footer-link:focus-visible {
+  background-position: 0 100%;
+  background-size: 100% 1px;
+}
+
+@media (hover: hover) {
+  .site-footer-link:hover {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer-link {
+    transition: background-size 0.5s cubic-bezier(0.31, 0.29, 0.05, 0.96);
+  }
+}

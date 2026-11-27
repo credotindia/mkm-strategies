@@ -1,0 +1,39 @@
+.page-banner {
+  margin-top: -5rem;
+  padding: 7.25rem 1.25rem 2.5rem;
+  background: var(--color-paper);
+  color: var(--color-navy);
+}
+
+.page-banner-title {
+  font-size: min(3.375rem, 13.85vw);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-align: center;
+}
+
+.page-banner-title span {
+  position: relative;
+  top: 0.1em;
+}
+
+@media (min-width: 46.3125rem) {
+  .page-banner {
+    padding: 10.75rem 1.25rem 5rem;
+  }
+
+  .page-banner-title {
+    font-size: 7.5rem;
+  }
+}
+
+@media (min-width: 68.8125rem) {
+  .page-banner {
+    padding: 11.94vw 1.39vw 5.56vw;
+  }
+
+  .page-banner-title {
+    font-size: 16.6667vw;
+  }
+}

@@ -21,7 +21,10 @@ export function WhyMkm() {
           <div className="why-mkm-body">
             <div className="why-mkm-media" aria-hidden="true">
               <LoopVideo
-                src="/videos/mkm-uae-flag.webm"
+                sources={[
+                  { src: "/videos/mkm-uae-flag.mp4", type: 'video/mp4; codecs="hvc1"' },
+                  { src: "/videos/mkm-uae-flag.webm", type: "video/webm" },
+                ]}
                 poster="/images/mkm-uae-flag-poster.webp"
                 className="absolute inset-0 size-full object-cover object-left"
               />

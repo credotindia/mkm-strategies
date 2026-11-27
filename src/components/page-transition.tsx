@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   createContext,
   startTransition,
@@ -100,8 +100,11 @@ type TransitionLinkProps = Omit<
 
 export function TransitionLink({ href, ...props }: TransitionLinkProps) {
   const start = use(TransitionContext);
+  const pathname = usePathname();
+  const current = pathname === href ? "page" : pathname.startsWith(`${href}/`) ? "true" : undefined;
   return (
     <Link
+      aria-current={current}
       {...props}
       href={href}
       onNavigate={(event) => {
