@@ -64,6 +64,7 @@
   from,
   to {
     overflow: hidden;
+    background-color: var(--color-navy);
   }
 }
 

@@ -6,20 +6,32 @@ export function ScrollSync() {
   useEffect(() => {
     if (!CSS.supports("animation-timeline: scroll()")) return;
     const root = document.documentElement;
+    const targets = () => document.querySelectorAll<HTMLElement>("[data-scroll-sync]");
     let size = "";
-    let flip = false;
+    let step = 0;
+    let frame = 0;
     let timers: number[] = [];
     const nudge = () => {
-      flip = !flip;
-      root.style.setProperty("--scroll-sync", flip ? "0.1px" : "0px");
+      step = (step + 1) % 10;
+      for (const target of targets()) target.style.setProperty("--scroll-sync", `${step / 100}px`);
+    };
+    const resync = () => {
+      nudge();
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(nudge);
+      });
+      timers.forEach(clearTimeout);
+      timers = [150, 500].map((delay) => window.setTimeout(nudge, delay));
     };
     const check = () => {
       const next = `${innerHeight} ${root.scrollHeight}`;
       if (next === size) return;
       size = next;
-      nudge();
-      timers.forEach(clearTimeout);
-      timers = [150, 500].map((delay) => window.setTimeout(nudge, delay));
+      resync();
+    };
+    const unlock = (event: AnimationEvent) => {
+      if (event.animationName === "page-loader-lock") resync();
     };
     check();
     const observer = new ResizeObserver(check);
@@ -27,13 +39,16 @@ export function ScrollSync() {
     addEventListener("scroll", check, { passive: true });
     addEventListener("resize", check);
     visualViewport?.addEventListener("resize", check);
+    root.addEventListener("animationend", unlock);
     return () => {
+      cancelAnimationFrame(frame);
       timers.forEach(clearTimeout);
       observer.disconnect();
       removeEventListener("scroll", check);
       removeEventListener("resize", check);
       visualViewport?.removeEventListener("resize", check);
-      root.style.removeProperty("--scroll-sync");
+      root.removeEventListener("animationend", unlock);
+      for (const target of targets()) target.style.removeProperty("--scroll-sync");
     };
   }, []);
 

@@ -46,7 +46,7 @@ function Lines({ lines }: { lines: readonly string[] }) {
 
 export function GlobalReach() {
   return (
-    <section aria-labelledby="global-reach-title" className="global-reach">
+    <section aria-labelledby="global-reach-title" className="global-reach" data-scroll-sync="">
       <PinRange />
       <Photo layer="bg" />
       <Photo layer="fg" />

@@ -7,12 +7,12 @@ import "./home-hero.css";
 
 export function HomeHero() {
   return (
-    <section className="home-hero">
+    <section className="home-hero" data-scroll-sync="">
       <div className="home-hero-stage">
         <div className="home-hero-canvas">
           <HomeHeroFrame>
             <div className="home-hero-media">
-              <Image src="/images/hero-difc.webp" alt="" fill priority sizes="100vw" className="object-cover" />
+              <Image src="/images/hero-difc.webp" alt="" fill preload sizes="(min-aspect-ratio: 3/2) 120vw, 179vh" className="object-cover" />
             </div>
 
             <div className="home-hero-copy">

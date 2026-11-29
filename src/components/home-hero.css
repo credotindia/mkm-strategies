@@ -7,11 +7,12 @@
 .home-hero {
   --gutter: calc(var(--page-margin) + var(--page-padding));
   --copy-top: 2.5rem;
+  --copy-h: 20.5rem;
   --map-gap: 2rem;
   --map-bottom: 2rem;
   --map-w: calc(100vw - 2 * var(--gutter));
   --content-h: calc(
-    var(--copy-top) + var(--copy-h, 28rem) + var(--map-gap) + 0.796 * var(--map-w) + var(--map-bottom)
+    var(--copy-top) + var(--copy-h) + var(--map-gap) + 0.796 * var(--map-w) + var(--map-bottom)
   );
   --stage-h: max(100lvh, var(--content-h));
   --pin-at: calc(5rem + 1px + var(--stage-h) - 100lvh);
@@ -37,7 +38,7 @@
 .home-hero-frame {
   --map-l: var(--gutter);
   --map-t: calc(
-    var(--copy-top) + var(--copy-h, 28rem) + var(--map-gap) + (var(--stage-h) - var(--content-h)) / 2
+    var(--copy-top) + var(--copy-h) + var(--map-gap) + (var(--stage-h) - var(--content-h)) / 2
   );
   --fx: 0.56;
   --fy: 0.754;
@@ -94,6 +95,7 @@
 @media (min-width: 48rem) {
   .home-hero {
     --copy-top: 3.125rem;
+    --copy-h: 16rem;
   }
 
   .home-hero-stats {
@@ -146,6 +148,19 @@
   }
 }
 
+@media (min-width: 48rem) and (max-height: 30rem) {
+  .home-hero-outro h2 {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+}
+
+@media (max-height: 30rem) {
+  .home-hero-outro {
+    --outro-pad: 2rem;
+  }
+}
+
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .home-hero {
@@ -160,6 +175,14 @@
       animation: home-hero-pin linear both;
       animation-timeline: scroll(root);
       animation-range: var(--pin-at) calc(var(--pin-at) + 150svh + var(--scroll-sync, 0px));
+    }
+
+    @media (pointer: fine) {
+      .home-hero-stage {
+        position: sticky;
+        top: calc(100lvh - var(--stage-h));
+        animation: none;
+      }
     }
 
     .home-hero-canvas {

@@ -34,6 +34,7 @@
   html {
     color-scheme: light;
     background-color: var(--color-paper);
+    scrollbar-gutter: stable;
   }
 
   @supports (animation-timeline: scroll()) {

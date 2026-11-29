@@ -49,13 +49,15 @@
 }
 
 @supports (animation-timeline: scroll()) {
-  .global-reach[data-pin] .global-reach-layer {
-    position: absolute;
-    inset: 0;
-    height: auto;
-    animation: global-reach-pin linear both;
-    animation-timeline: scroll(root);
-    animation-range: var(--pin-start) calc(var(--pin-start) + var(--pin-length) + var(--scroll-sync, 0px));
+  @media (pointer: coarse) {
+    .global-reach[data-pin] .global-reach-layer {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      animation: global-reach-pin linear both;
+      animation-timeline: scroll(root);
+      animation-range: var(--pin-start) calc(var(--pin-start) + var(--pin-length) + var(--scroll-sync, 0px));
+    }
   }
 }
 
