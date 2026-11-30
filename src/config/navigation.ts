@@ -6,6 +6,8 @@ export type NavItem = {
   intro: string;
   groups: NavGroup[];
   footerLink: NavLink;
+  more?: string;
+  shortcuts?: NavGroup;
 };
 
 export const primaryCta: NavLink = { label: "Discuss Your Opportunity", href: "/contact" };
@@ -14,7 +16,7 @@ export const mainNav: NavItem[] = [
   {
     label: "Who We Help",
     href: "/who-we-help",
-    intro: "Different needs. A common partner.",
+    intro: "Different needs. A\u00a0common partner.",
     groups: [
       {
         heading: "By client",
@@ -27,6 +29,18 @@ export const mainNav: NavItem[] = [
       },
     ],
     footerLink: { label: "Who We Help", href: "/who-we-help" },
+    more: "View all Who We Help",
+    shortcuts: {
+      heading: "What are you looking to do?",
+      links: [
+        { label: "Start or grow a business", href: "/who-we-help/entrepreneurs" },
+        { label: "Sell a business", href: "/who-we-help/business-owners" },
+        { label: "Buy a business or asset", href: "/who-we-help/buyers" },
+        { label: "Explore opportunities", href: "/opportunities" },
+        { label: "Develop or execute a project", href: "/what-we-do/project-facilitation" },
+        { label: "Understand a market", href: "/what-we-do/market-intelligence" },
+      ],
+    },
   },
   {
     label: "What We Do",
@@ -52,6 +66,7 @@ export const mainNav: NavItem[] = [
       },
     ],
     footerLink: { label: "What We Do", href: "/what-we-do" },
+    more: "Explore all capabilities",
   },
   {
     label: "Sectors",
@@ -59,7 +74,7 @@ export const mainNav: NavItem[] = [
     intro: "Deep expertise. Real-world insight.",
     groups: [
       {
-        heading: "Sectors",
+        heading: "Sector expertise",
         links: [
           { label: "Education", href: "/sectors/education" },
           { label: "Real Estate & Infrastructure", href: "/sectors/real-estate-infrastructure" },
@@ -69,6 +84,7 @@ export const mainNav: NavItem[] = [
       },
     ],
     footerLink: { label: "Sectors", href: "/sectors" },
+    more: "Explore all sectors",
   },
   {
     label: "Opportunities",
@@ -90,7 +106,7 @@ export const mainNav: NavItem[] = [
     intro: "People. Network. Impact.",
     groups: [
       {
-        heading: "About MKM",
+        heading: "Track record",
         links: [
           { label: "Success Stories", href: "/success-stories" },
         ],
@@ -106,9 +122,5 @@ export const exploreLinks: NavLink[] = [
   { label: "Insights", href: "/insights" },
   { label: "About MKM", href: "/about" },
   { label: "Success Stories", href: "/success-stories" },
-];
-
-export const legalLinks: NavLink[] = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
+  { label: "Contact", href: "/contact" },
 ];

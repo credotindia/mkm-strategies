@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowLink } from "@/components/arrow-link";
 import { HomeHeroFrame } from "@/components/home-hero-frame";
 import { primaryCta } from "@/config/navigation";
+import { site } from "@/config/site";
 import { stats } from "@/content/company";
 import "./home-hero.css";
 
@@ -33,7 +34,7 @@ export function HomeHero() {
 
         <div className="home-hero-outro">
           <div className="page-x flex-1">
-            <h2 className="max-w-3xl text-4xl text-white md:text-6xl">Turning complexity into sovereign value.</h2>
+            <h2 className="max-w-3xl text-white md:text-balance">{site.tagline}</h2>
             <dl className="home-hero-stats grid grid-cols-2 gap-x-6 gap-y-8 xl:grid-cols-4">
               {stats.map((stat) => (
                 <div key={stat.label} className="row-span-2 grid grid-rows-subgrid gap-y-0">

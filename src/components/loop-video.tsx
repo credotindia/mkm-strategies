@@ -24,7 +24,10 @@ export function LoopVideo({ sources, poster, className }: LoopVideoProps) {
       { rootMargin: "25% 0px" },
     );
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
   }, []);
 
   return (

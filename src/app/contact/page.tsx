@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageBanner title="Discuss Your Opportunity" />
-      <section className="page-x grid gap-12 py-20 lg:grid-cols-2">
+      <PageBanner title="Discuss Your Opportunity" compact />
+      <section className="page-x grid gap-12 py-15 md:py-20 lg:py-25 lg:grid-cols-2">
         <div>
           <h2 className="text-navy">Tell us what you&apos;re trying to move forward.</h2>
           <p className="max-w-xl">

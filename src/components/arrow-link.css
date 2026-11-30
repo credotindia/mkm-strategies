@@ -97,6 +97,30 @@
   translate: -100% 100%;
 }
 
+.arrow-link-step {
+  --step: 1;
+  padding-inline: 0.4375rem;
+  cursor: pointer;
+}
+
+.arrow-link-prev {
+  --step: -1;
+}
+
+.arrow-link-step .arrow-link-box::before,
+.arrow-link-step .arrow-link-icon-in {
+  translate: calc(var(--step) * -100%) 0;
+}
+
+.arrow-link-step .arrow-link-icon svg {
+  width: 0.6875rem;
+  height: 0.6875rem;
+}
+
+.arrow-link-prev .arrow-link-icon svg {
+  scale: -1 1;
+}
+
 @media (hover: hover) {
   .arrow-link:hover::before {
     translate: 0 0;
@@ -119,6 +143,18 @@
   }
 
   .arrow-link:hover .arrow-link-icon-in {
+    translate: 0 0;
+  }
+
+  .arrow-link-step:hover .arrow-link-box::after {
+    translate: calc(var(--step) * 100%) 0;
+  }
+
+  .arrow-link-step:hover .arrow-link-icon {
+    translate: calc(var(--step) * 150%) 0;
+  }
+
+  .arrow-link-step:hover .arrow-link-icon-in {
     translate: 0 0;
   }
 }

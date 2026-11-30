@@ -15,7 +15,7 @@
     var(--copy-top) + var(--copy-h) + var(--map-gap) + 0.796 * var(--map-w) + var(--map-bottom)
   );
   --stage-h: max(100lvh, var(--content-h));
-  --pin-at: calc(5rem + 1px + var(--stage-h) - 100lvh);
+  --pin-at: calc(var(--header-h) + var(--stage-h) - 100lvh);
   --pin: var(--pin-at);
   --hero-bleed: 0px;
   --hero-bleed-top: 0px;
@@ -38,7 +38,7 @@
 .home-hero-frame {
   --map-l: var(--gutter);
   --map-t: calc(
-    var(--copy-top) + var(--copy-h) + var(--map-gap) + (var(--stage-h) - var(--content-h)) / 2
+    var(--copy-top) + var(--copy-h) + var(--map-gap) + max(0px, (100svh - var(--header-h) - var(--content-h)) / 2)
   );
   --fx: 0.56;
   --fy: 0.754;
@@ -73,6 +73,11 @@
   padding-block: var(--outro-pad);
 }
 
+.home-hero-outro h2 {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
 .home-hero-stats {
   --stats-space: 1.6875rem;
   margin-top: var(--stats-space);
@@ -98,6 +103,11 @@
     --copy-h: 16rem;
   }
 
+  .home-hero-outro h2 {
+    font-size: 3.125rem;
+    line-height: 1.1;
+  }
+
   .home-hero-stats {
     --stats-space: 2.0625rem;
   }
@@ -115,6 +125,10 @@
 
   .home-hero-outro {
     --outro-pad: 5rem;
+  }
+
+  .home-hero-outro h2 {
+    font-size: 3.75rem;
   }
 
   .home-hero-stats {
@@ -148,16 +162,13 @@
   }
 }
 
-@media (min-width: 48rem) and (max-height: 30rem) {
-  .home-hero-outro h2 {
-    font-size: 2.25rem;
-    line-height: 1.1;
-  }
-}
-
 @media (max-height: 30rem) {
   .home-hero-outro {
     --outro-pad: 2rem;
+  }
+
+  .home-hero-outro h2 {
+    font-size: 2.25rem;
   }
 }
 

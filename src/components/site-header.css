@@ -1,11 +1,31 @@
-:root:has(.page-banner) .site-header {
-  position: relative;
-  z-index: 10;
-  border-bottom-width: 0;
+:root {
+  --header-offset: var(--header-h);
+}
+
+:root[data-header-hidden] {
+  --header-offset: 0px;
+}
+
+:root[data-header-hidden] .site-header {
+  translate: 0 -100%;
+}
+
+.site-header:has(.site-nav-item:is(:hover, :focus-within):not([data-shut]) > .site-mega) {
+  background-color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition:
+      translate 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.4s;
+  }
 }
 
 .site-nav-item {
-  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
 .site-nav-link {
@@ -13,25 +33,6 @@
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-}
-
-.site-nav-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  z-index: 30;
-  visibility: hidden;
-  width: 20rem;
-  padding-top: 1rem;
-}
-
-.site-nav-item:last-child .site-nav-dropdown {
-  right: 0;
-  left: auto;
-}
-
-.site-nav-item:is(:hover, :focus-within) > .site-nav-dropdown {
-  visibility: visible;
 }
 
 .site-nav-link::before {

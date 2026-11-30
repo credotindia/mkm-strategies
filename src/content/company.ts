@@ -64,6 +64,28 @@ export const founder = {
   ],
 } as const;
 
+export const engagement = {
+  eyebrow: "Our Philosophy",
+  steps: [
+    {
+      title: "Identify friction early",
+      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+    },
+    {
+      title: "Simplify partnerships",
+      body: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
+    },
+    {
+      title: "Establish governance",
+      body: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    },
+    {
+      title: "Deploy with transparency",
+      body: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est.",
+    },
+  ],
+} as const;
+
 export const sectors = [
   {
     slug: "education",

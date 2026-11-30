@@ -30,7 +30,7 @@ export function HomeCapabilitiesRail() {
     };
     const focus = (event: FocusEvent) => {
       const card = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>(".home-capabilities-item") : null;
-      if (!card || !pinned.matches || !section.hasAttribute("data-pin") || travel() <= 0) return;
+      if (!card || !pinned.matches || !section.hasAttribute("data-pin") || travel() <= 0 || !card.querySelector(":focus-visible")) return;
       const gutter = parseFloat(getComputedStyle(track).paddingLeft) || 0;
       const start = section.getBoundingClientRect().top + scrollY;
       scrollTo({ top: start + Math.min(travel(), Math.max(0, card.offsetLeft - gutter)), behavior: "instant" });

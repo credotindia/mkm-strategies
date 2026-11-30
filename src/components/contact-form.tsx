@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { flushSync } from "react-dom";
 import { enquiryIntents, enquirySectors, type EnquiryResponse } from "@/lib/enquiry-options";
 
 type Status =
@@ -8,10 +9,13 @@ type Status =
   | { state: "error"; message: string; fieldErrors?: Partial<Record<string, string[]>> };
 
 const inputClass =
-  "w-full rounded border border-steel bg-white px-3 py-2.5 text-sm outline-none focus:border-navy focus:ring-1 focus:ring-navy";
+  "w-full rounded border border-steel bg-white px-3 py-2.5 text-base outline-none focus:border-navy focus:ring-1 focus:ring-navy";
+
+const cardClass = "rounded border border-mist bg-white p-[21px] md:p-[27px] lg:p-8";
 
 export function ContactForm({ opportunity }: { opportunity?: string }) {
   const [status, setStatus] = useState<Status>({ state: "idle" });
+  const thanks = useRef<HTMLDivElement>(null);
   const errorFor = (field: string) => (status.state === "error" ? status.fieldErrors?.[field]?.[0] : undefined);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -27,9 +31,13 @@ export function ContactForm({ opportunity }: { opportunity?: string }) {
       const result = (await response.json()) as EnquiryResponse;
       if (result.ok) {
         form.reset();
-        setStatus({ state: "sent" });
+        flushSync(() => setStatus({ state: "sent" }));
+        const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        thanks.current?.scrollIntoView({ block: "center", behavior: smooth ? "smooth" : "instant" });
+        thanks.current?.focus({ preventScroll: true });
       } else {
-        setStatus({ state: "error", message: result.error, fieldErrors: result.fieldErrors });
+        flushSync(() => setStatus({ state: "error", message: result.error, fieldErrors: result.fieldErrors }));
+        (Array.from(form.elements) as HTMLInputElement[]).find((field) => result.fieldErrors?.[field.name])?.focus();
       }
     } catch {
       setStatus({ state: "error", message: "Network error. Please try again." });
@@ -38,7 +46,7 @@ export function ContactForm({ opportunity }: { opportunity?: string }) {
 
   if (status.state === "sent") {
     return (
-      <div role="status" className="rounded border border-mist bg-white p-8">
+      <div ref={thanks} tabIndex={-1} role="status" className={`${cardClass} self-start outline-none`}>
         <h2 className="font-display text-2xl text-navy">Thank you — your enquiry has been sent.</h2>
         <p className="mt-2 text-sm">MKM will review it and contact you about the appropriate next step.</p>
       </div>
@@ -46,14 +54,14 @@ export function ContactForm({ opportunity }: { opportunity?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-6 rounded border border-mist bg-white p-8">
+    <form onSubmit={onSubmit} noValidate className={`${cardClass} space-y-4 md:space-y-5 lg:space-y-6`}>
       <fieldset>
         <legend className="mb-3 text-sm font-semibold">
           I&apos;m looking to <span className="text-ember">*</span>
         </legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-x-2 sm:grid-cols-2 md:gap-y-2 lg:grid-cols-1 xl:grid-cols-2">
           {enquiryIntents.map((intent) => (
-            <label key={intent} className="flex items-center gap-2 text-sm">
+            <label key={intent} className="flex min-h-11 items-center gap-2 text-sm">
               <input type="radio" name="intent" value={intent} required className="accent-navy" />
               {intent}
             </label>
@@ -73,7 +81,7 @@ export function ContactForm({ opportunity }: { opportunity?: string }) {
         </select>
       </Field>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-1 lg:gap-6 xl:grid-cols-2">
         <Field label="Name" error={errorFor("name")}>
           <input name="name" autoComplete="name" required placeholder="Your full name" className={inputClass} />
         </Field>

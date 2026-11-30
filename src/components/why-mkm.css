@@ -9,7 +9,10 @@
   --why-ink: #fff;
   --why-soft: rgb(255 255 255 / 0.75);
   --why-line: rgb(255 255 255 / 0.16);
+  position: relative;
+  z-index: 1;
   background: var(--color-navy);
+  box-shadow: 0 2px 0 var(--color-navy);
 }
 
 .why-mkm-frame {
@@ -30,6 +33,7 @@
 
 .why-mkm-media {
   position: absolute;
+  z-index: 1;
   top: 50%;
   left: 50%;
   width: var(--map-w);
@@ -40,7 +44,7 @@
 
 .why-mkm-items {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   row-gap: 2rem;
   padding: 1.5rem 1rem;
@@ -68,7 +72,7 @@
 .why-mkm-lines {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));

@@ -22,7 +22,6 @@ const services = (mainNav.find((item) => item.href === "/what-we-do")?.groups ??
 );
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
-const inkAt = (index: number) => Math.max(0, Math.min(0.84, index / Math.max(1, services.length - 1) - 0.08));
 const slug = (href: string) => href.split("/").pop();
 
 export function HomeCapabilities() {
@@ -58,7 +57,7 @@ export function HomeCapabilities() {
                     data-reveal=""
                     aria-labelledby={`capability-${slug(service.href)}`}
                     aria-describedby={`capability-${slug(service.href)}-text`}
-                    style={{ "--ink-at": inkAt(index) } as CSSProperties}
+                    style={{ "--i": index } as CSSProperties}
                   >
                     <span className="home-capabilities-top">
                       <span className="home-capabilities-number" aria-hidden="true">

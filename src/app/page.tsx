@@ -1,10 +1,11 @@
 import { Approach } from "@/components/approach";
 import { Faq } from "@/components/faq";
-import { HomeCapabilities } from "@/components/home-capabilities";
 import { GlobalReach } from "@/components/global-reach";
+import { HomeCapabilities } from "@/components/home-capabilities";
+import { HomeContact } from "@/components/home-contact";
 import { HomeHero } from "@/components/home-hero";
 import { HomeSectors } from "@/components/home-sectors";
-import { HomeServices } from "@/components/home-services";
+import { HomeTestimonials } from "@/components/home-testimonials";
 import { ScrollSync } from "@/components/scroll-sync";
 import { WhoWeAre } from "@/components/who-we-are";
 import { WhyMkm } from "@/components/why-mkm";
@@ -18,10 +19,11 @@ export default function HomePage() {
       <WhyMkm />
       <GlobalReach />
       <HomeSectors />
-      <HomeServices />
       <HomeCapabilities />
+      <HomeTestimonials />
       <Approach />
       <Faq />
+      <HomeContact />
     </>
   );
 }

@@ -30,7 +30,7 @@
   inset: 0 0 auto;
   z-index: 0;
   height: calc(var(--gr-y0) + 0.33 * var(--gr-h));
-  background: linear-gradient(rgb(11 27 61 / 0.9), rgb(11 27 61 / 0.35) 55%, rgb(11 27 61 / 0));
+  background: linear-gradient(var(--color-navy), rgb(11 27 61 / 0.35) 55%, rgb(11 27 61 / 0));
   pointer-events: none;
 }
 

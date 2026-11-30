@@ -23,6 +23,7 @@
   :root {
     --page-margin: 0px;
     --page-padding: 1.5rem;
+    --header-h: 5rem;
   }
 
   @media (min-width: 64rem) {
@@ -34,7 +35,12 @@
   html {
     color-scheme: light;
     background-color: var(--color-paper);
+    background-image: linear-gradient(var(--color-navy), var(--color-navy));
+    background-position: bottom;
+    background-size: 100% 4px;
+    background-repeat: no-repeat;
     scrollbar-gutter: stable;
+    scroll-padding-top: var(--header-h);
   }
 
   @supports (animation-timeline: scroll()) {
