@@ -5,6 +5,10 @@
   color: var(--color-navy);
 }
 
+.about-founder + .home-sectors {
+  padding-block: 0 3.75rem;
+}
+
 .home-sectors-statement {
   max-width: 90%;
   font-size: 1.75rem;
@@ -144,6 +148,10 @@
     padding-top: 5rem;
   }
 
+  .about-founder + .home-sectors {
+    padding-block: 0 5rem;
+  }
+
   .home-sectors-statement {
     max-width: 80%;
     font-size: 2.1875rem;
@@ -175,6 +183,10 @@
 @media (min-width: 64rem) {
   .home-sectors {
     padding-top: 6.25rem;
+  }
+
+  .about-founder + .home-sectors {
+    padding-block: 0 6.25rem;
   }
 
   .home-sectors-statement {
